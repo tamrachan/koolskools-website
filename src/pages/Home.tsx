@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import Carousel from "../components/Carousel";
 import SchoolSearch from "../components/SchoolSearch";
@@ -12,8 +12,38 @@ import earthImage from "../assets/images/earth.svg";
 import heroVideo from "../assets/images/hero_video.webm";
 import {FaEarthEurope} from "react-icons/fa6";
 
+/* The hero video plays until you're halfway down the hero, then stops */
+const VIDEO_STOP_AT = 1 / 2;
+
 function Home() {
     const { hash } = useLocation();
+    const heroRef = useRef<HTMLElement>(null);
+
+    useEffect(() => {
+        const hero = heroRef.current;
+        if (!hero) return;
+        const navHeight = hero.getBoundingClientRect().top + window.scrollY;
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            const scrolled = navHeight - hero.getBoundingClientRect().top;
+            const pastHalfway = scrolled >= hero.offsetHeight * VIDEO_STOP_AT;
+            // The carousel clones its first slide for looping, so there can be more than one video
+            hero.querySelectorAll("video").forEach((video) => {
+                if (pastHalfway) video.pause();
+                else if (video.paused) video.play().catch(() => {});
+            });
+        };
+        const onScroll = () => {
+            if (!frame) frame = requestAnimationFrame(update);
+        };
+        update();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => {
+            window.removeEventListener("scroll", onScroll);
+            cancelAnimationFrame(frame);
+        };
+    }, []);
 
     // React Router doesn't scroll to #anchors itself, e.g. returning from /journey to /#journey
     useEffect(() => {
@@ -24,15 +54,17 @@ function Home() {
     return (
         <>
             {/* Hero */}
-            <section className="h-[calc(100svh-5rem)]">
+            <section ref={heroRef} className="h-[calc(100svh-5rem)]">
                 <Carousel
                     className="h-full"
                     label="Uniforms that change the world"
                     images={[
-                        <video src={heroVideo} autoPlay muted loop playsInline className="opacity-90" />,
-                        <img src={handsImage} alt="Hands" className="opacity-85" />,
-                        <img src={aboutImage} alt="Schoolchildren" className="opacity-85" />,
-                        <img src={thirdImage} alt="Schoolchildren" className="opacity-85" />
+                        /* The video file itself is darkened (whites peak at about 75%), so brighten it back,
+                           then let the light page show through so the slides fade into the background */
+                        <video src={heroVideo} autoPlay muted loop playsInline className="opacity-80 brightness-[1.3]" />,
+                        <img src={handsImage} alt="Hands" className="opacity-80" />,
+                        <img src={aboutImage} alt="Schoolchildren" className="opacity-80" />,
+                        <img src={thirdImage} alt="Schoolchildren" className="opacity-80" />
                     ]}
                 >
                     <h1 className="flex flex-col font-quote uppercase leading-[0.85] text-surface drop-shadow-lg drop-shadow-accent-dark/15 [-webkit-text-stroke:0.2em_var(--color-accent-dark)] [paint-order:stroke_fill]">
