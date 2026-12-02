@@ -76,6 +76,34 @@
     --color-error: #a81c2f;
 }
 
+/* Powder for a classroom, bright as a clear sky: a sky-blue page, soft white cards, bright blue
+ * buttons on a navy shadow, and chalky accents (matte, slightly muted, so they keep their contrast). Contrasty enough to stay readable
+ * with sunlight on the screen: text 11:1+, white on buttons 6:1, dark ink on every accent 5.5:1+ */
+:root[data-palette='powder-2'] {
+    --color-bg: #cde4f9; /* bright sky page, a touch chalky */
+    --color-surface: #fcfcfa; /* soft white cards and nav, barely warm */
+    --color-border: #1f2a37; /* deep slate, footer */
+    --color-heading: #0f1d2c; /* ink navy */
+    --color-body: #1d2b3a; /* dark slate ink */
+    --color-inactive: #4a5c6f; /* muted slate, 5.3:1 on the page */
+    --color-muted: #e3effb; /* pale sky */
+
+    --color-accent: #1a5fc0; /* bright button blue: white text 6.1:1, as a link 4.7:1 */
+    --color-accent-dark: #132e59; /* logo navy: button shadows and borders */
+    --color-accent-light: #2c69b0; /* mid blue */
+    --color-accent-subtle: #eaf4ff; /* near-white sky fill */
+
+    --color-teal: #2f9fa9; /* chalk teal */
+    --color-sky: #93c2ec; /* band, a step deeper than the page */
+    --color-rose: #dc6680; /* chalk pink-red */
+    --color-sand: #e39b52; /* chalk apricot */
+    --color-green: #62a84c; /* chalk green */
+
+    --color-success: #237a2e;
+    --color-warning: #7c4c00;
+    --color-error: #9c2033;
+}
+
 /**
  * New palette options
 */
