@@ -3,7 +3,6 @@ import { useLocation } from "react-router-dom";
 import Carousel from "../components/Carousel";
 import SchoolSearch from "../components/SchoolSearch";
 import SectionDivider from "../components/SectionDivider";
-import BlobFrame from "../components/BlobFrame";
 import GoToButton from "../components/GoToButton";
 import JourneyMap from "../components/JourneyMap";
 import handsImage from "../assets/images/hands_IMG_8681.jpeg";
@@ -46,30 +45,6 @@ function Home() {
                     </h1>
                     <SchoolSearch />
                 </Carousel>
-            </section>
-
-            {/* About Us */}
-            <section className="relative flex min-h-svh items-center bg-bg">
-                <SectionDivider fill="fill-bg" />
-                <div className="mx-auto grid w-full max-w-[1126px] items-center gap-12 px-10 py-20 text-left md:grid-cols-[1fr_1.2fr]">
-                    <div className="flex flex-col gap-6">
-                        <h2 className="font-heading text-5xl text-heading">
-                            About Us
-                        </h2>
-                        <p className="text-md/6 text-body">
-                            School life is tough on clothes; ours are tougher. Made without harmful
-                            chemicals, our garments are soft on sensitive skin and built to survive
-                            both the playground and the washing machine. It’s high-performance school
-                            wear that feels as good as it looks, wash after wash...
-                        </p>
-                        <GoToButton href="/about">Learn More</GoToButton>
-                    </div>
-                    <BlobFrame
-                        src={aboutImage}
-                        alt="Eight schoolchildren holding up signs saying 'Happy Fairtrade in Education Week'"
-                        className="mx-auto max-w-md"
-                    />
-                </div>
             </section>
 
             {/* The Journey*/}
