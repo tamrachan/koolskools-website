@@ -32,7 +32,7 @@ export default function App() {
         <BasketProvider>
         <ScrollToTop />
         <NavBar />
-        <main className="flex-1">
+        <main className="min-h-[calc(100svh-5rem)] flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/shop" element={<Shop />} />
