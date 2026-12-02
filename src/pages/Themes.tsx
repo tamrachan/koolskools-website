@@ -116,6 +116,86 @@ function PaletteSwitcher() {
     );
 }
 
+/* TEMPORARY font review: swaps the body, heading and display fonts site-wide, like the palette switcher.
+   All the fonts here are SIL Open Font License 1.1. */
+const FONT_CHOICES = {
+    body: [
+        { value: '', label: 'Noto Sans (default)' },
+        { value: 'atkinson', label: 'Atkinson Hyperlegible Next' },
+        { value: 'figtree', label: 'Figtree' },
+    ],
+    heading: [
+        { value: '', label: 'Fredoka (default)' },
+        { value: 'itim', label: 'Itim' },
+        { value: 'shantell', label: 'Shantell Sans, half informal' },
+        { value: 'atkinson', label: 'Atkinson Hyperlegible Next' },
+    ],
+    display: [
+        { value: '', label: 'Darumadrop One (default)' },
+        { value: 'shantell', label: 'Shantell Sans, informal' },
+        { value: 'gochi', label: 'Gochi Hand' },
+    ],
+} as const;
+
+type FontRole = keyof typeof FONT_CHOICES;
+const FONT_ATTRIBUTE = { body: 'fontBody', heading: 'fontHeading', display: 'fontDisplay' } as const;
+
+function FontSwitcher() {
+    const [active, setActive] = useState(() => ({
+        body: document.documentElement.dataset.fontBody ?? '',
+        heading: document.documentElement.dataset.fontHeading ?? '',
+        display: document.documentElement.dataset.fontDisplay ?? '',
+    }));
+
+    const apply = (role: FontRole, value: string) => {
+        const key = FONT_ATTRIBUTE[role];
+        if (value) document.documentElement.dataset[key] = value;
+        else delete document.documentElement.dataset[key];
+        setActive((current) => ({ ...current, [role]: value }));
+    };
+
+    return (
+        <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-4">
+            {(Object.keys(FONT_CHOICES) as FontRole[]).map((role) => (
+                <div key={role} className="flex flex-wrap items-center justify-center gap-2">
+                    <span className="text-[0.65rem] font-bold uppercase tracking-widest text-inactive">{role}</span>
+                    {FONT_CHOICES[role].map(({ value, label }) => (
+                        <button
+                            key={value || 'default'}
+                            type="button"
+                            onClick={() => apply(role, value)}
+                            className={`cursor-pointer rounded-full border border-accent px-3 py-1 text-xs font-semibold transition-colors ${
+                                active[role] === value ? 'bg-accent text-surface' : 'bg-surface text-accent hover:bg-accent-subtle'
+                            }`}
+                        >
+                            {label}
+                        </button>
+                    ))}
+                </div>
+            ))}
+
+            {/* Real text in both fonts, since the mock screen is shapes only */}
+            <div className="flex w-full flex-col items-center gap-3 rounded-3xl bg-accent-subtle px-6 py-6 text-center">
+                <p className="flex flex-col font-quote uppercase leading-[0.85] text-surface [-webkit-text-stroke:0.2em_var(--color-accent-dark)] [paint-order:stroke_fill]">
+                    <span className="text-5xl tracking-[0.08em]">Uniforms</span>
+                    <span className="text-3xl">
+                        That <span className="text-[oklch(from_var(--color-accent-light)_0.85_c_h)]">Change</span> The{' '}
+                        <span className="text-[oklch(from_var(--color-green)_0.85_c_h)]">World</span>
+                    </span>
+                </p>
+                <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-heading text-heading">
+                    <span className="text-3xl">Find Your School</span>
+                    <span className="text-xl">Shop › St. Aldric's Primary School</span>
+                </p>
+                <p className="max-w-xl text-body">
+                    School life is tough on clothes; ours are tougher. Il1 O0 rn m: 1,250 uniforms shipped
+                    from Tamil Nadu to Southampton, and on to schools from Kirkwall to Plymouth.
+                </p>
+            </div>
+        </div>
+    );
+}
+
 /* Shapes only. Every block is a token, nothing is real content. Sized to sit
    beside the swatches on one screen. Hidden from assistive tech because it
    carries no information, only colour. */
@@ -223,6 +303,7 @@ function Themes() {
     return (
         <section className="flex min-h-svh flex-col gap-5 bg-bg px-6 py-6">
             <PaletteSwitcher />
+            <FontSwitcher />
 
             <div className="mx-auto grid w-full max-w-7xl items-start gap-8 lg:grid-cols-2">
                 <div className="flex flex-col gap-4">

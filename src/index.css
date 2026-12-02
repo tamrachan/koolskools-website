@@ -28,9 +28,10 @@
 
 @theme {
   /* Fonts */
-  --font-body: "Figtree", system-ui, sans-serif;
-  --font-heading: "Itim", "Figtree", sans-serif;
-  --font-quote: "Quote Note", cursive;
+  /* All SIL Open Font License 1.1, self-hosted via @fontsource (imported in main.tsx) */
+  --font-body: "Noto Sans Variable", system-ui, sans-serif;
+  --font-heading: "Fredoka Variable", "Noto Sans Variable", sans-serif;
+  --font-quote: "Darumadrop One", cursive;
 
   /* Neutral */
   --color-bg: #f4f1e7; /* light cream */
@@ -89,12 +90,30 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Quote Note";
-  src: url("./assets/fonts/Quote Note/quotenoteDEMO.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+
+/* Fredoka at its regular weight looks light beside the other fonts; in the base layer so a
+ * utility like font-bold still wins */
+@layer base {
+  .font-heading { font-weight: 500; }
+}
+
+/* TEMPORARY font review (Themes page): the defaults above can be swapped with
+ * data-font-body / data-font-heading / data-font-display on <html>, like data-palette.
+ * All are SIL Open Font License 1.1. */
+:root[data-font-body="figtree"] { --font-body: "Figtree", system-ui, sans-serif; }
+:root[data-font-body="atkinson"] { --font-body: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif; }
+:root[data-font-heading="itim"] { --font-heading: "Itim", "Figtree", sans-serif; }
+:root[data-font-heading="shantell"] { --font-heading: "Shantell Sans Variable", "Figtree", sans-serif; }
+:root[data-font-heading="atkinson"] { --font-heading: "Atkinson Hyperlegible Next Variable", "Figtree", sans-serif; }
+:root[data-font-heading="itim"] .font-heading { font-weight: 400; }
+:root[data-font-heading="shantell"] .font-heading { font-variation-settings: "INFM" 50; font-weight: 600; }
+:root[data-font-heading="atkinson"] .font-heading { font-weight: 600; }
+:root[data-font-display="shantell"] { --font-quote: "Shantell Sans Variable", cursive; }
+:root[data-font-display="gochi"] { --font-quote: "Gochi Hand", cursive; }
+/* Shantell's informal and bounce axes give it a bouncy, hand-lettered jump */
+:root[data-font-display="shantell"] .font-quote {
+  font-variation-settings: "INFM" 100, "BNCE" 100;
+  font-weight: 800;
 }
 
 *,
