@@ -125,6 +125,7 @@ function normalise(text: string) {
 
 export function searchSchools(query: string) {
     const term = normalise(query);
+    if (!term) return []; // e.g. just "." or spaces
     return schools.filter((school) => normalise(school.name).includes(term));
 }
 
