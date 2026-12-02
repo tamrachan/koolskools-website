@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
+import { products } from '../data/shop';
 
 export type BasketLine = {
     productId: number;
@@ -17,10 +18,20 @@ const STORAGE_KEY = 'koolskools-basket';
 
 const BasketContext = createContext<BasketContextValue | null>(null);
 
+/* A saved line only counts if its product (and variation) still exist, so the nav badge never
+ * counts items the basket page can't show */
+function isValidLine(line: BasketLine) {
+    const product = products.find((candidate) => candidate.id === line.productId);
+    if (!product || !Number.isInteger(line.quantity) || line.quantity < 1) return false;
+    return line.variationId === null
+        ? product.variations.length === 0
+        : product.variations.some((variation) => variation.id === line.variationId);
+}
+
 function loadLines(): BasketLine[] {
     try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
-        return Array.isArray(stored) ? stored : [];
+        return Array.isArray(stored) ? stored.filter(isValidLine) : [];
     } catch {
         // Storage can throw when cookies/site data are blocked. Start empty.
         return [];
