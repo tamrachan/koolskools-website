@@ -1,20 +1,60 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import Carousel from "../components/Carousel";
 import SchoolSearch from "../components/SchoolSearch";
-import SectionDivider from "../components/SectionDivider";
-import BlobFrame from "../components/BlobFrame";
+import SectionDivider, { waveCutBottom, waveHeight, waveOverlap } from "../components/SectionDivider";
+
+/* The journey (with anime.js and the map data) loads as its own chunk, so the rest of the site
+ * doesn't download it. Its placeholder has the same shape, including the #journey anchor below a
+ * wave-height strip, so nothing shifts and /#journey links land in the same place either way. */
+const JourneyHistory = lazy(() => import("../components/JourneyHistory"));
+
+function JourneyPlaceholder() {
+    return (
+        <div className="bg-bg" style={{ paddingTop: waveHeight }}>
+            <div id="journey" className="h-[calc(100svh-5rem)] scroll-mt-20" />
+        </div>
+    );
+}
 import GoToButton from "../components/GoToButton";
-import JourneyMap from "../components/JourneyMap";
 import handsImage from "../assets/images/hands_IMG_8681.jpeg";
 import aboutImage from "../assets/images/school_IMG_8175.jpeg";
 import thirdImage from "../assets/images/IMG_9114.jpg";
 import earthImage from "../assets/images/earth.svg";
 import heroVideo from "../assets/images/hero_video.webm";
-import {FaEarthEurope} from "react-icons/fa6";
+
+/* The hero video plays until you're halfway down the hero, then stops */
+const VIDEO_STOP_AT = 1 / 2;
 
 function Home() {
     const { hash } = useLocation();
+    const heroRef = useRef<HTMLElement>(null);
+
+    useEffect(() => {
+        const hero = heroRef.current;
+        if (!hero) return;
+        const navHeight = hero.getBoundingClientRect().top + window.scrollY;
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            const scrolled = navHeight - hero.getBoundingClientRect().top;
+            const pastHalfway = scrolled >= hero.offsetHeight * VIDEO_STOP_AT;
+            // The carousel clones its first slide for looping, so there can be more than one video
+            hero.querySelectorAll("video").forEach((video) => {
+                if (pastHalfway) video.pause();
+                else if (video.paused) video.play().catch(() => {});
+            });
+        };
+        const onScroll = () => {
+            if (!frame) frame = requestAnimationFrame(update);
+        };
+        update();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => {
+            window.removeEventListener("scroll", onScroll);
+            cancelAnimationFrame(frame);
+        };
+    }, []);
 
     // React Router doesn't scroll to #anchors itself, e.g. returning from /journey to /#journey
     useEffect(() => {
@@ -25,69 +65,41 @@ function Home() {
     return (
         <>
             {/* Hero */}
-            <section className="h-[calc(100svh-5rem)]">
+            {/* Above the journey, with its slides cut to the wave so the map shows through the curve */}
+            <section ref={heroRef} className="relative z-10 h-[calc(100svh-5rem)]">
                 <Carousel
                     className="h-full"
+                    slidesStyle={waveCutBottom}
                     label="Uniforms that change the world"
                     images={[
-                        <video src={heroVideo} autoPlay muted loop playsInline className="opacity-90" />,
-                        <img src={handsImage} alt="Hands" className="opacity-85" />,
-                        <img src={aboutImage} alt="Schoolchildren" className="opacity-85" />,
-                        <img src={thirdImage} alt="Schoolchildren" className="opacity-85" />
+                        /* The video file itself is darkened (whites peak at about 75%), so brighten it back,
+                           then let the light page show through so the slides fade into the background */
+                        <video src={heroVideo} autoPlay muted loop playsInline className="opacity-80 brightness-[1.3]" />,
+                        <img src={handsImage} alt="Hands" className="opacity-80" />,
+                        <img src={aboutImage} alt="Schoolchildren" className="opacity-80" />,
+                        <img src={thirdImage} alt="Schoolchildren" className="opacity-80" />
                     ]}
                 >
                     <h1 className="flex flex-col font-quote uppercase leading-[0.85] text-surface drop-shadow-lg drop-shadow-accent-dark/15 [-webkit-text-stroke:0.2em_var(--color-accent-dark)] [paint-order:stroke_fill]">
                         <span className="text-6xl tracking-[0.08em] md:text-8xl">Uniforms</span>
                         <span className="text-4xl md:text-6xl">
-                            That <span className="text-accent-light">Change</span> The{" "}
-                            <span className="text-green">World</span>
+                            {/* Same hue as the palette colour, lightened to stand out against the dark outline */}
+                            That <span className="text-[oklch(from_var(--color-accent-light)_0.85_c_h)]">Change</span> The{" "}
+                            <span className="text-[oklch(from_var(--color-green)_0.85_c_h)]">World</span>
                         </span>
                     </h1>
                     <SchoolSearch />
                 </Carousel>
             </section>
 
-            {/* About Us */}
-            <section className="relative flex min-h-svh items-center bg-bg">
-                <SectionDivider fill="fill-bg" />
-                <div className="mx-auto grid w-full max-w-[1126px] items-center gap-12 px-10 py-20 text-left md:grid-cols-[1fr_1.2fr]">
-                    <div className="flex flex-col gap-6">
-                        <h2 className="font-heading text-5xl text-heading">
-                            About Us
-                        </h2>
-                        <p className="text-md/6 text-body">
-                            School life is tough on clothes; ours are tougher. Made without harmful
-                            chemicals, our garments are soft on sensitive skin and built to survive
-                            both the playground and the washing machine. It’s high-performance school
-                            wear that feels as good as it looks, wash after wash...
-                        </p>
-                        <GoToButton href="/about">Learn More</GoToButton>
-                    </div>
-                    <BlobFrame
-                        src={aboutImage}
-                        alt="Eight schoolchildren holding up signs saying 'Happy Fairtrade in Education Week'"
-                        className="mx-auto max-w-md"
-                    />
-                </div>
-            </section>
 
-            {/* The Journey*/}
-            <section id="journey" className="relative flex min-h-svh scroll-mt-20 items-center justify-center bg-accent-subtle">
-                <SectionDivider fill="fill-accent-subtle" flip />
-                
-                <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-24">
-                    
-                    <div className="flex justify-end pr-8">
-                        <GoToButton href="/journey">
-                            The Journey <FaEarthEurope className="ml-2 shrink-0 translate-y-[3px]"/>
-                        </GoToButton>
-                    </div>
-                    <JourneyMap />
-                </div>
-
-                {/* <p className="rounded-2xl border-2 border-dashed border-inactive px-10 py-8 font-heading text-3xl text-inactive">
-                    The Journey
-                </p> */}
+            {/* The Journey lives here on the page. It tucks up under the hero's wavy edge, so when the
+                map is zoomed in it runs right up to the curve; its own button starts it. The bottom padding
+                is where the next section's wave lands, so it never covers the journey's controls */}
+            <section className="relative bg-bg" style={{ marginTop: waveOverlap, paddingBottom: waveHeight }}>
+                <Suspense fallback={<JourneyPlaceholder />}>
+                    <JourneyHistory />
+                </Suspense>
             </section>
 
             {/* Join The Revolution */}

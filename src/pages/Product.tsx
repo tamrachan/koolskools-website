@@ -4,6 +4,7 @@ import { FaCartShopping, FaChevronDown, FaPlus } from 'react-icons/fa6';
 import Breadcrumbs from '../components/Breadcrumbs';
 import GoToButton from '../components/GoToButton';
 import ProductCard from '../components/ProductCard';
+import RichText from '../components/RichText';
 import SizeGuide from '../components/SizeGuide';
 import { useBasket } from '../context/BasketContext';
 import {
@@ -287,8 +288,8 @@ function ProductDetails({ product, school }: { product: ProductData; school: Sch
 
                     <div>
                         <h2 className="mb-3 text-2xl font-bold text-heading">Description</h2>
-                        {/* Trusted local dummy data. Sanitise this when it comes from the real backend. */}
-                        <div className="text-lg/7 text-heading" dangerouslySetInnerHTML={{ __html: product.description }} />
+                        {/* Backend HTML, reduced to a few safe tags with no attributes */}
+                        <RichText html={product.description} className="text-lg/7 text-heading [&_li]:ml-5 [&_ol]:list-decimal [&_p+p]:mt-3 [&_ul]:list-disc" />
                     </div>
                 </div>
             </div>

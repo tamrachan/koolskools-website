@@ -23,7 +23,7 @@ const LINKS = {
     grs: "",
     gots: "",
     sftf: "",
-    pressRelease: "",
+    pressRelease: "https://www.koolskools4u.co.uk/wp-content/uploads/2019/03/Bristol-and-South-West-2019-FT-Awards-Press-Release.pdf",
 };
 
 /** Wraps children in a link only when there's somewhere to go */

@@ -11,7 +11,7 @@ function SizeGuide() {
             <button
                 type="button"
                 onClick={() => dialogRef.current?.showModal()}
-                className="cursor-pointer font-bold text-accent-light underline"
+                className="cursor-pointer font-bold text-accent underline"
             >
                 Size Guide
             </button>

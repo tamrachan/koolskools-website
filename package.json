@@ -9,7 +9,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "map": "node scripts/build-journey-map.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.2",
@@ -29,8 +30,13 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
     "babel-plugin-react-compiler": "^1.0.0",
+    "d3-geo": "^3.1.1",
+    "d3-shape": "^3.2.0",
     "gh-pages": "^6.3.0",
+    "topojson-client": "^3.1.0",
+    "topojson-simplify": "^3.0.3",
     "typescript": "~6.0.2",
-    "vite": "^8.0.12"
+    "vite": "^8.0.12",
+    "world-atlas": "^2.0.2"
   }
 }
