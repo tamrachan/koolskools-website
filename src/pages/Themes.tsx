@@ -122,6 +122,8 @@ const FONT_CHOICES = {
     body: [
         { value: '', label: 'Noto Sans (default)' },
         { value: 'atkinson', label: 'Atkinson Hyperlegible Next' },
+        { value: 'atkinson-original', label: 'Atkinson Hyperlegible' },
+        { value: 'nunito', label: 'Nunito' },
         { value: 'figtree', label: 'Figtree' },
     ],
     heading: [
@@ -129,6 +131,8 @@ const FONT_CHOICES = {
         { value: 'itim', label: 'Itim' },
         { value: 'shantell', label: 'Shantell Sans, half informal' },
         { value: 'atkinson', label: 'Atkinson Hyperlegible Next' },
+        { value: 'atkinson-original', label: 'Atkinson Hyperlegible' },
+        { value: 'nunito', label: 'Nunito' },
     ],
     display: [
         { value: '', label: 'Darumadrop One (default)' },

@@ -28,9 +28,9 @@
 
 @theme {
   /* Fonts */
-  /* All SIL Open Font License 1.1, self-hosted via @fontsource (imported in main.tsx) */
-  --font-body: "Noto Sans Variable", system-ui, sans-serif;
-  --font-heading: "Fredoka Variable", "Noto Sans Variable", sans-serif;
+  /* All SIL Open Font License 1.1, self-hosted from src/assets/fonts (@font-face rules below) */
+  --font-body: "Noto Sans", system-ui, sans-serif;
+  --font-heading: "Fredoka", "Noto Sans", sans-serif;
   --font-quote: "Darumadrop One", cursive;
 
   /* Neutral */
@@ -62,6 +62,135 @@
   --color-success: #406e2c; /* dark green */
   --color-warning: #b45309; /* dark yellow */
   --color-error: #d7263d; /* dark red */
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("./assets/fonts/Noto_Sans/NotoSans-VariableFont_wdth,wght.ttf")
+    format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("./assets/fonts/Noto_Sans/NotoSans-Italic-VariableFont_wdth,wght.ttf")
+    format("truetype-variations");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("./assets/fonts/Fredoka/Fredoka-VariableFont_wdth,wght.ttf")
+    format("truetype-variations");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("./assets/fonts/Atkinson_Hyperlegible_Next/AtkinsonHyperlegibleNext-VariableFont_wght.ttf")
+    format("truetype-variations");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("./assets/fonts/Atkinson_Hyperlegible_Next/AtkinsonHyperlegibleNext-Italic-VariableFont_wght.ttf")
+    format("truetype-variations");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("./assets/fonts/Atkinson_Hyperlegible/AtkinsonHyperlegible-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("./assets/fonts/Atkinson_Hyperlegible/AtkinsonHyperlegible-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("./assets/fonts/Atkinson_Hyperlegible/AtkinsonHyperlegible-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("./assets/fonts/Atkinson_Hyperlegible/AtkinsonHyperlegible-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("./assets/fonts/Nunito/Nunito-VariableFont_wght.ttf")
+    format("truetype-variations");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("./assets/fonts/Nunito/Nunito-Italic-VariableFont_wght.ttf")
+    format("truetype-variations");
+  font-weight: 200 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shantell Sans";
+  src: url("./assets/fonts/Shantell_Sans/ShantellSans-VariableFont_BNCE,INFM,SPAC,wght.ttf")
+    format("truetype-variations");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shantell Sans";
+  src: url("./assets/fonts/Shantell_Sans/ShantellSans-Italic-VariableFont_BNCE,INFM,SPAC,wght.ttf")
+    format("truetype-variations");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Darumadrop One";
+  src: url("./assets/fonts/Darumadrop_One/DarumadropOne-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gochi Hand";
+  src: url("./assets/fonts/Gochi_Hand/GochiHand-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -101,14 +230,20 @@
  * data-font-body / data-font-heading / data-font-display on <html>, like data-palette.
  * All are SIL Open Font License 1.1. */
 :root[data-font-body="figtree"] { --font-body: "Figtree", system-ui, sans-serif; }
-:root[data-font-body="atkinson"] { --font-body: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif; }
+:root[data-font-body="atkinson"] { --font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif; }
+:root[data-font-body="atkinson-original"] { --font-body: "Atkinson Hyperlegible", system-ui, sans-serif; }
+:root[data-font-body="nunito"] { --font-body: "Nunito", system-ui, sans-serif; }
 :root[data-font-heading="itim"] { --font-heading: "Itim", "Figtree", sans-serif; }
-:root[data-font-heading="shantell"] { --font-heading: "Shantell Sans Variable", "Figtree", sans-serif; }
-:root[data-font-heading="atkinson"] { --font-heading: "Atkinson Hyperlegible Next Variable", "Figtree", sans-serif; }
+:root[data-font-heading="shantell"] { --font-heading: "Shantell Sans", "Figtree", sans-serif; }
+:root[data-font-heading="atkinson"] { --font-heading: "Atkinson Hyperlegible Next", "Figtree", sans-serif; }
+:root[data-font-heading="atkinson-original"] { --font-heading: "Atkinson Hyperlegible", "Figtree", sans-serif; }
+:root[data-font-heading="nunito"] { --font-heading: "Nunito", "Figtree", sans-serif; }
 :root[data-font-heading="itim"] .font-heading { font-weight: 400; }
 :root[data-font-heading="shantell"] .font-heading { font-variation-settings: "INFM" 50; font-weight: 600; }
 :root[data-font-heading="atkinson"] .font-heading { font-weight: 600; }
-:root[data-font-display="shantell"] { --font-quote: "Shantell Sans Variable", cursive; }
+:root[data-font-heading="atkinson-original"] .font-heading { font-weight: 700; }
+:root[data-font-heading="nunito"] .font-heading { font-weight: 700; }
+:root[data-font-display="shantell"] { --font-quote: "Shantell Sans", cursive; }
 :root[data-font-display="gochi"] { --font-quote: "Gochi Hand", cursive; }
 /* Shantell's informal and bounce axes give it a bouncy, hand-lettered jump */
 :root[data-font-display="shantell"] .font-quote {
