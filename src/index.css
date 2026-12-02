@@ -109,6 +109,7 @@
  * Nothing here affects layout, neighbouring content is never moved
  */
 @utility pressable {
+  cursor: pointer;
   --pressable-lift: 4px;
   --pressable-hover: 2px;
   --pressable-shadow: var(--color-accent-dark);
