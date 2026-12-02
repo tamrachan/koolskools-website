@@ -1,16 +1,27 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import Carousel from "../components/Carousel";
 import SchoolSearch from "../components/SchoolSearch";
-import SectionDivider from "../components/SectionDivider";
+import SectionDivider, { waveCutBottom, waveHeight, waveOverlap } from "../components/SectionDivider";
+
+/* The journey (with anime.js and the map data) loads as its own chunk, so the rest of the site
+ * doesn't download it. Its placeholder has the same shape, including the #journey anchor below a
+ * wave-height strip, so nothing shifts and /#journey links land in the same place either way. */
+const JourneyHistory = lazy(() => import("../components/JourneyHistory"));
+
+function JourneyPlaceholder() {
+    return (
+        <div className="bg-bg" style={{ paddingTop: waveHeight }}>
+            <div id="journey" className="h-[calc(100svh-5rem)] scroll-mt-20" />
+        </div>
+    );
+}
 import GoToButton from "../components/GoToButton";
-import JourneyMap from "../components/JourneyMap";
 import handsImage from "../assets/images/hands_IMG_8681.jpeg";
 import aboutImage from "../assets/images/school_IMG_8175.jpeg";
 import thirdImage from "../assets/images/IMG_9114.jpg";
 import earthImage from "../assets/images/earth.svg";
 import heroVideo from "../assets/images/hero_video.webm";
-import {FaEarthEurope} from "react-icons/fa6";
 
 /* The hero video plays until you're halfway down the hero, then stops */
 const VIDEO_STOP_AT = 1 / 2;
@@ -54,9 +65,11 @@ function Home() {
     return (
         <>
             {/* Hero */}
-            <section ref={heroRef} className="h-[calc(100svh-5rem)]">
+            {/* Above the journey, with its slides cut to the wave so the map shows through the curve */}
+            <section ref={heroRef} className="relative z-10 h-[calc(100svh-5rem)]">
                 <Carousel
                     className="h-full"
+                    slidesStyle={waveCutBottom}
                     label="Uniforms that change the world"
                     images={[
                         /* The video file itself is darkened (whites peak at about 75%), so brighten it back,
@@ -79,23 +92,14 @@ function Home() {
                 </Carousel>
             </section>
 
-            {/* The Journey*/}
-            <section id="journey" className="relative flex min-h-svh scroll-mt-20 items-center justify-center bg-accent-subtle">
-                <SectionDivider fill="fill-accent-subtle" flip />
-                
-                <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-24">
-                    
-                    <div className="flex justify-end pr-8">
-                        <GoToButton href="/journey">
-                            The Journey <FaEarthEurope className="ml-2 shrink-0 translate-y-[3px]"/>
-                        </GoToButton>
-                    </div>
-                    <JourneyMap />
-                </div>
 
-                {/* <p className="rounded-2xl border-2 border-dashed border-inactive px-10 py-8 font-heading text-3xl text-inactive">
-                    The Journey
-                </p> */}
+            {/* The Journey lives here on the page. It tucks up under the hero's wavy edge, so when the
+                map is zoomed in it runs right up to the curve; its own button starts it. The bottom padding
+                is where the next section's wave lands, so it never covers the journey's controls */}
+            <section className="relative bg-bg" style={{ marginTop: waveOverlap, paddingBottom: waveHeight }}>
+                <Suspense fallback={<JourneyPlaceholder />}>
+                    <JourneyHistory />
+                </Suspense>
             </section>
 
             {/* Join The Revolution */}

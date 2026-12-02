@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode, type TransitionEvent } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode, type TransitionEvent } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
 
 const TRANSITION_MS = 500;
@@ -8,9 +8,10 @@ type CarouselProps = {
     children?: ReactNode;   /** Overlaid on top of the slides, centred */
     label?: string;         /** Accessible name for the carousel region */
     className?: string;
+    slidesStyle?: CSSProperties; /** Applied to the slides only, not the overlaid content */
 };
 
-function Carousel({ images, children, label = 'Highlights', className = '' }: CarouselProps) {
+function Carousel({ images, children, label = 'Highlights', className = '', slidesStyle }: CarouselProps) {
     const count = images.length;
     const loops = count > 1;
 
@@ -66,7 +67,7 @@ function Carousel({ images, children, label = 'Highlights', className = '' }: Ca
             className={`relative ${className}`}
         >
             {/* Only the slides are clipped, so overlaid content like search results can overflow */}
-            <div className="h-full overflow-hidden">
+            <div className="h-full overflow-hidden" style={slidesStyle}>
                 <div
                     className="flex h-full"
                     style={{
