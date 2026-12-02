@@ -39,8 +39,9 @@ function Home() {
                     <h1 className="flex flex-col font-quote uppercase leading-[0.85] text-surface drop-shadow-lg drop-shadow-accent-dark/15 [-webkit-text-stroke:0.2em_var(--color-accent-dark)] [paint-order:stroke_fill]">
                         <span className="text-6xl tracking-[0.08em] md:text-8xl">Uniforms</span>
                         <span className="text-4xl md:text-6xl">
-                            That <span className="text-accent-light">Change</span> The{" "}
-                            <span className="text-green">World</span>
+                            {/* Same hue as the palette colour, lightened to stand out against the dark outline */}
+                            That <span className="text-[oklch(from_var(--color-accent-light)_0.85_c_h)]">Change</span> The{" "}
+                            <span className="text-[oklch(from_var(--color-green)_0.85_c_h)]">World</span>
                         </span>
                     </h1>
                     <SchoolSearch />
