@@ -20,14 +20,14 @@ export default function NavBar() {
 
   return (
     <nav className="sticky top-0 z-100 bg-bg">
-      <div className="mx-auto flex h-20 w-full max-w-[1126px] items-center justify-between px-10 md:justify-start md:gap-10">
-        <NavLink to="/" className="self-start">
+      <div className="mx-auto flex h-20 w-full max-w-[1126px] items-center justify-between px-10 md:justify-start md:gap-6 lg:gap-10">
+        <NavLink to="/" className="shrink-0 self-start">
           <img src={logo} alt="Koolskools" className="h-26 max-md:h-22 w-auto" />
         </NavLink>
 
         <ul
           className={`
-            m-0 flex list-none gap-4 p-0 max-md:absolute max-md:inset-x-0 max-md:top-20
+            m-0 flex list-none gap-4 p-0 md:gap-1 lg:gap-4 max-md:absolute max-md:inset-x-0 max-md:top-20
             max-md:flex-col max-md:border-b-2 max-md:bg-bg
             max-md:px-4 max-md:py-3 ${menuOpen ? 'max-md:flex' : 'max-md:hidden'}
           `}
